@@ -38,7 +38,7 @@ void DCF77FreeRTOS::begin(int ledPin) {
   gpio_install_isr_service(0);
   gpio_isr_handler_add((gpio_num_t)_pin,&DCF77FreeRTOS::isrThunk,this);
   xTaskCreatePinnedToCore(&DCF77FreeRTOS::taskThunk,"dcf77",
-      DCF_TASK_STACK,this,DCF_TASK_PRIO,nullptr,1);
+      DCF_TASK_STACK, this, DCF_TASK_PRIO, nullptr, tskNO_AFFINITY);
 }
 
 int DCF77FreeRTOS::getStatus() {    // receiver status: 0:disconnected 1:no_signal 2:signal 3:synced
